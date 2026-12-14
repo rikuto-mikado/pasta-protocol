@@ -36,4 +36,4 @@ The catalog contains only real, established Italian dishes. All wording is origi
 
 ## License
 
-Released into the public domain under **CC0 1.0 Universal** (`LICENSE`). Free to use, print, adapt, and redistribute without attribution.
+MIT License (`LICENSE`).

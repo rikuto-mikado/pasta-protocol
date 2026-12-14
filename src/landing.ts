@@ -78,7 +78,7 @@ document.querySelector('#app')!.innerHTML = `
     </main>
 
     <footer class="foot">
-      <span>CC0 1.0 Public Domain<i>·</i>Self-drawn line art, no photographs</span>
+      <span>MIT License<i>·</i>Self-drawn line art, no photographs</span>
       <button type="button" class="ix-open" data-open-index>58-Dish Index</button>
     </footer>
   </div>
