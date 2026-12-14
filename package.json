@@ -1,0 +1,23 @@
+{
+  "name": "la-pasta",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LA PASTA — 58 Authentic Italian Classics. Bilingual (ja/en) monochrome A4 handbook and its landing page.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "validate": "node scripts/validate.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run validate && vite build",
+    "preview": "vite preview",
+    "pdf": "node scripts/build-pdf.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

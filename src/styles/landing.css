@@ -1,0 +1,500 @@
+@import "./tokens.css";
+
+/* ===================================================================
+   LA PASTA — publication landing page. One viewport, no scroll.
+   =================================================================== */
+
+:root {
+  --sheet: var(--paper);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--paper);
+}
+
+/* Subtle tactile paper grain (procedural, no image assets). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.32 0 0 0 0 0.27 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.frame {
+  position: fixed;
+  inset: 14px;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 38px 52px 34px;
+}
+
+.meta,
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.meta i,
+.foot i {
+  font-style: normal;
+  margin: 0 0.9em;
+  opacity: 0.7;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3vh 0;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(64px, min(15vw, 22vh), 200px);
+  line-height: 0.92;
+  letter-spacing: 0.14em;
+  margin-right: -0.14em; /* re-centre tracked caps */
+  color: var(--ink);
+  animation: rise 1.1s var(--ease) both;
+}
+.subtitle {
+  margin-top: clamp(16px, 3.2vh, 30px);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(17px, 1.7vw, 22px);
+  color: var(--ink-2);
+  animation: rise 1.1s 0.08s var(--ease) both;
+}
+.subtitle-ja {
+  margin-top: 8px;
+  font-family: var(--mincho);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  animation: rise 1.1s 0.14s var(--ease) both;
+}
+
+.downloads {
+  margin-top: clamp(28px, 6vh, 60px);
+  display: grid;
+  grid-template-columns: repeat(2, 236px);
+  gap: 18px;
+  animation: rise 1.1s 0.22s var(--ease) both;
+}
+
+.dl {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "code arrow"
+    "label label"
+    "meta meta";
+  align-items: start;
+  text-align: left;
+  padding: 18px 20px 17px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease),
+    border-color 0.45s var(--ease);
+  box-shadow: 0 1px 0 rgba(40, 35, 25, 0.03);
+}
+.dl:hover,
+.dl:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--ink-3);
+  box-shadow:
+    0 1px 0 rgba(40, 35, 25, 0.03),
+    0 18px 34px -22px rgba(40, 35, 25, 0.45);
+  outline: none;
+}
+.dl:active {
+  transform: translateY(-1px);
+}
+.dl-code {
+  grid-area: code;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--ink-3);
+}
+.dl-label {
+  grid-area: label;
+  margin-top: 20px;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 28px; /* fixed so JP and EN labels share a baseline grid */
+  height: 28px;
+}
+.dl-label:lang(ja) {
+  font-family: var(--mincho);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+.dl-meta {
+  grid-area: meta;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+.dl-arrow {
+  grid-area: arrow;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s var(--ease);
+}
+.dl:hover .dl-arrow {
+  transform: translateY(2px);
+}
+
+.ix-open {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: var(--ink-2);
+  cursor: pointer;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--rule);
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.ix-open:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+:focus-visible {
+  outline: 1px solid var(--ink-2);
+  outline-offset: 4px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------- index modal */
+.ix {
+  margin: auto;
+  width: min(760px, calc(100vw - 48px));
+  max-height: min(82vh, 860px);
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -40px rgba(40, 35, 25, 0.5);
+}
+.ix[open] {
+  display: flex;
+  flex-direction: column;
+  animation: rise 0.5s var(--ease) both;
+}
+.ix::backdrop {
+  background: rgba(42, 38, 30, 0.22);
+  backdrop-filter: blur(2px);
+}
+.ix-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px 16px;
+  border-bottom: 1px solid var(--rule-2);
+}
+.ix-head h2 {
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.ix-close {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.ix-close svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.ix-body {
+  overflow: auto;
+  padding: 6px 28px 28px;
+  columns: 2 300px;
+  column-gap: 36px;
+  scrollbar-width: thin;
+}
+.ix-group h3 {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 20px;
+  padding-bottom: 6px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 400;
+  break-after: avoid;
+}
+.ix-group h3 small {
+  margin-left: auto;
+  letter-spacing: 0.1em;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.ix-head h2:focus {
+  outline: none;
+}
+.ix-group ol {
+  list-style: none;
+  padding: 0;
+}
+.ix-group li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  padding: 6px 0 7px;
+  border-top: 1px solid var(--rule-2);
+  break-inside: avoid;
+}
+.ix-no {
+  font-size: 11px;
+  color: var(--ink-3);
+  padding-top: 3px;
+}
+.ix-it {
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.25;
+}
+.ix-name small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+.ix-name small i {
+  font-style: normal;
+  margin: 0 0.6em;
+}
+
+/* ---------------------------------------------------------- small screens */
+@media (max-width: 640px) {
+  .frame {
+    inset: 8px;
+  }
+  .page {
+    padding: 26px 24px 24px;
+  }
+  .meta,
+  .foot {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    letter-spacing: 0.2em;
+  }
+  .meta-r {
+    display: none;
+  }
+  .downloads {
+    grid-template-columns: minmax(0, 300px);
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+  }
+  .dl-label {
+    margin-top: 14px;
+  }
+  .subtitle-ja {
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-height: 560px) and (min-width: 641px) {
+  .title {
+    font-size: 72px;
+  }
+  .downloads {
+    margin-top: 22px;
+  }
+}
+
+/* ---------------------------------------------------------- ornament
+   Engraved line work behind the content: radial rays around the title and slow contour
+   waves on the lower canvas. Charcoal ink only, very low opacity, masked into the paper.
+   Every layer is pointer-events:none, aria-hidden, still under reduced motion, absent in print. */
+.orn {
+  pointer-events: none;
+  user-select: none;
+}
+.orn-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.6px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+/* Rays — centred on the title, faded at both the core (keeps the letters clean) and the rim. */
+.title-wrap {
+  position: relative;
+  isolation: isolate;
+}
+.orn-sun {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: min(118vmin, 1100px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  animation: orn-in 2.4s 0.3s var(--ease) forwards;
+  -webkit-mask-image: radial-gradient(closest-side, transparent 27%, #000 46%, rgb(0 0 0 / 0.55) 68%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent 27%, #000 46%, rgb(0 0 0 / 0.55) 68%, transparent 100%);
+}
+.orn-rays {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.orn-rays .orn-line {
+  stroke-opacity: 0.17;
+}
+.orn-rays .orn-faint {
+  stroke-opacity: 0.12;
+}
+.orn-rays-spin {
+  transform-origin: 0 0;
+  animation: orn-turn 480s linear infinite;
+}
+
+/* Waves — a band along the lower canvas, faded at top and both sides. */
+.orn-sea {
+  position: fixed;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46vh;
+  overflow: hidden;
+  opacity: 0;
+  animation: orn-in 3s 0.6s var(--ease) forwards;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 45%, #000 82%, transparent),
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 45%, #000 82%, transparent),
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.orn-waves {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.orn-waves .orn-line {
+  stroke-opacity: 0.16;
+}
+.orn-wave-a {
+  animation: orn-drift 150s linear infinite;
+}
+.orn-wave-b {
+  animation: orn-drift 230s linear infinite;
+}
+.orn-wave-b .orn-line {
+  stroke-opacity: 0.1;
+}
+
+@keyframes orn-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes orn-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Exactly one wave period (W = 1600 user units) — the loop is seamless. */
+@keyframes orn-drift {
+  to {
+    transform: translateX(-1600px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The global rule stops all motion; keep the plates visible rather than stuck at opacity 0. */
+  .orn-sun,
+  .orn-sea {
+    opacity: 1;
+  }
+}
+@media (max-width: 640px) {
+  .orn-sun {
+    width: 150vmin;
+  }
+  .orn-sea {
+    height: 30vh;
+  }
+}
+@media print {
+  .orn,
+  .frame,
+  body::before {
+    display: none !important;
+  }
+  /* Print the settled page, never a mid-entrance frame. */
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

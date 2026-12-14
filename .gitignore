@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+*.log
+*.tsbuildinfo
+
+# Local AI / editor / OS files
+CLAUDE.md
+.claude/
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Environment variables
+.env
+.env.*

@@ -1,0 +1,587 @@
+@import "./tokens.css";
+
+/* ===================================================================
+   LA PASTA — A4 book. Sheets are sized in mm and printed edge-to-edge
+   (@page margin 0); each sheet carries its own margins and folio.
+   =================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+:root {
+  --ink: #262523;
+  --ink-2: #4b4944;
+  --ink-3: #85817a;
+  --rule: #bcb7ad;
+  --rule-2: #dedad2;
+  --sheet: #fff;
+  --hair: 0.5pt;
+}
+
+@media screen {
+  body.book-desk {
+    background: #e8e5de;
+    padding: 12mm 0 24mm;
+  }
+  .sheet {
+    margin: 0 auto 10mm;
+    box-shadow: 0 1px 2px rgba(40, 35, 25, 0.07), 0 8px 28px rgba(40, 35, 25, 0.08);
+  }
+}
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.sheet {
+  box-sizing: border-box;
+  position: relative;
+  width: 210mm;
+  height: 296.8mm; /* a hair under A4 so no blank spill-over pages */
+  padding: 19mm 19mm 18mm;
+  overflow: hidden;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 9.4pt;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  break-inside: avoid;
+}
+.sheet:last-child {
+  break-after: auto;
+}
+
+.folio {
+  position: absolute;
+  left: 19mm;
+  right: 19mm;
+  bottom: 9.5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 6.6pt;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+}
+.folio i {
+  font-style: normal;
+  margin: 0 0.9em;
+}
+.folio .tnum {
+  font-family: var(--serif);
+  font-size: 9pt;
+  letter-spacing: 0;
+}
+
+.sheet-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24pt;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  padding-bottom: 3.5mm;
+  border-bottom: var(--hair) solid var(--rule);
+}
+.sheet-lead {
+  margin-top: 3.5mm;
+  font-size: 9.6pt;
+  color: var(--ink-2);
+}
+
+/* -------------------------------------------------------------- cover */
+.sheet-cover {
+  padding: 15mm;
+}
+.cover-frame {
+  flex: 1;
+  border: var(--hair) solid var(--ink-3);
+  outline: 0.35pt solid var(--rule);
+  outline-offset: -2.2mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16mm 14mm 13mm;
+  text-align: center;
+}
+.cover-edition {
+  font-size: 7.4pt;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+html:lang(ja) .cover-edition {
+  letter-spacing: 0.3em;
+}
+.cover-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -8mm;
+}
+.cover-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 58pt;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  margin-right: -0.16em; /* optically re-centre the tracked title */
+}
+.cover-rule {
+  display: block;
+  width: 16mm;
+  border-top: var(--hair) solid var(--ink-3);
+  margin: 9mm 0 7mm;
+}
+.cover-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15pt;
+  color: var(--ink-2);
+}
+.cover-sub-local {
+  margin-top: 3mm;
+  font-family: var(--mincho);
+  font-size: 9.6pt;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+.cover-colophon {
+  font-size: 7pt;
+  letter-spacing: 0.2em;
+  color: var(--ink-3);
+}
+.cover-colophon i {
+  font-style: normal;
+  margin: 0 0.7em;
+}
+
+/* ----------------------------------------------------------- contents */
+.toc-loop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--serif);
+  font-size: 11pt;
+  padding: 1.8mm 0;
+  border-bottom: var(--hair) solid var(--rule-2);
+}
+html:lang(ja) .toc-loop {
+  font-family: var(--mincho);
+  font-size: 9.6pt;
+}
+.toc-cols {
+  margin-top: 1.5mm;
+  columns: 2;
+  column-gap: 10mm;
+}
+.toc-group h3 {
+  display: flex;
+  gap: 2mm;
+  font-size: 6.6pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  padding: 1.6mm 0 0.4mm;
+  break-after: avoid;
+}
+.toc-group ol {
+  list-style: none;
+  padding: 0;
+}
+.toc-group li {
+  display: grid;
+  grid-template-columns: 6mm 1fr auto;
+  gap: 1.5mm;
+  align-items: baseline;
+  padding: 0.15mm 0 0.3mm;
+  border-bottom: 0.35pt solid var(--rule-2);
+  break-inside: avoid;
+  line-height: 1.12;
+}
+.toc-no {
+  font-size: 7pt;
+  color: var(--ink-3);
+}
+.toc-name {
+  min-width: 0;
+}
+.toc-it {
+  font-style: italic;
+  font-size: 9.2pt;
+}
+.toc-name small {
+  display: block;
+  font-size: 6.2pt;
+  line-height: 1.15;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.toc-page {
+  font-family: var(--serif);
+  font-size: 9pt;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------ timeline axis
+   A fine vertical line through hollow ○ nodes; T-0m is a solid ● node. */
+.axis {
+  --node: 2.1mm;
+  --node-x: 0.4mm;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.axis > li {
+  --pad-top: 0.7mm;
+  --first-line: calc(var(--pad-top) + 0.5lh);
+  position: relative;
+  padding-top: var(--pad-top);
+}
+.axis > li::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--node-x) + var(--node) / 2 - 0.25pt);
+  top: 0;
+  bottom: 0;
+  border-left: var(--hair) solid var(--rule);
+}
+.axis > li:first-child::before {
+  top: var(--first-line);
+}
+.axis > li:last-child::before {
+  bottom: auto;
+  height: var(--first-line);
+}
+.axis > li:only-child::before {
+  display: none;
+}
+.axis .node {
+  position: absolute;
+  z-index: 1;
+  left: var(--node-x);
+  top: calc(var(--first-line) - var(--node) / 2);
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  border: var(--hair) solid var(--ink-2);
+  background: var(--sheet);
+}
+.axis > li.is-zero .node {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.axis > li.is-prep .node {
+  border-color: var(--ink-3);
+  border-style: dashed;
+}
+
+/* ---------------------------------------------------------- Base Loop page */
+.loop-steps {
+  margin-top: 6mm;
+  --node: 2.6mm;
+}
+.loop-steps > li {
+  --pad-top: 2.4mm;
+  --first-line: calc(var(--pad-top) + 0.5lh);
+  display: grid;
+  grid-template-columns: 7mm 1fr;
+  padding-left: 7mm;
+  padding-bottom: 3.4mm;
+  font-size: 9.8pt;
+  line-height: 1.55;
+}
+.loop-steps h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 13pt;
+  line-height: inherit;
+}
+html:lang(ja) .loop-steps h3 {
+  font-family: var(--mincho);
+  font-size: 11.5pt;
+}
+.loop-n {
+  font-family: var(--serif);
+  font-size: 12pt;
+  color: var(--ink-3);
+  line-height: inherit;
+}
+.loop-t {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 7.4pt;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  margin-left: 2.5mm;
+}
+.loop-steps p {
+  color: var(--ink-2);
+  margin-top: 0.6mm;
+}
+.loop-steps > li.is-zero h3 {
+  font-weight: 500;
+}
+.loop-notes {
+  margin-top: 2mm;
+  padding: 3.4mm 0;
+  border-top: var(--hair) solid var(--rule);
+  border-bottom: var(--hair) solid var(--rule);
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6mm 8mm;
+  font-size: 8pt;
+  color: var(--ink-2);
+}
+.loop-sub {
+  margin-top: 8mm;
+  font-size: 6.8pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 500;
+  padding-bottom: 1.6mm;
+}
+.loop-modules {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 9mm;
+  border-top: var(--hair) solid var(--rule-2);
+}
+.loop-modules li {
+  display: grid;
+  grid-template-columns: 8mm 1fr;
+  padding: 2.6mm 0;
+  border-bottom: var(--hair) solid var(--rule-2);
+  font-size: 8.2pt;
+}
+.loop-modules li > span {
+  font-size: 7.4pt;
+  color: var(--ink-3);
+  padding-top: 0.6mm;
+}
+.loop-modules b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 10.5pt;
+}
+html:lang(ja) .loop-modules b {
+  font-family: var(--mincho);
+  font-size: 9.4pt;
+}
+.loop-modules small {
+  margin-left: 1.6mm;
+  font-size: 7pt;
+  color: var(--ink-3);
+}
+.loop-modules p {
+  color: var(--ink-2);
+  margin-top: 0.6mm;
+  line-height: 1.5;
+}
+
+/* -------------------------------------------------------- recipe sheets */
+.sheet-recipes .slot {
+  flex: 0 0 auto;
+  height: 125mm;
+  overflow: hidden;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.slot-rule {
+  flex: 0 0 auto;
+  border: 0;
+  border-top: var(--hair) solid var(--rule);
+  margin: 3.5mm 0 5.5mm;
+}
+.spec {
+  break-inside: avoid;
+}
+
+.spec-head {
+  display: grid;
+  grid-template-columns: 10mm minmax(0, 1fr) 34mm;
+  column-gap: 2mm;
+  align-items: start;
+}
+.spec-no {
+  font-size: 8.4pt;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  padding-top: 2.6mm;
+}
+.spec-it {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20pt;
+  line-height: 1.12;
+  letter-spacing: -0.003em;
+}
+.spec-name {
+  margin-top: 1.2mm;
+  font-size: 9.4pt;
+  color: var(--ink-2);
+}
+.spec-region {
+  margin-left: 2.6mm;
+  padding-left: 2.6mm;
+  border-left: var(--hair) solid var(--rule);
+  font-size: 8pt;
+  color: var(--ink-3);
+}
+.spec-art {
+  margin: 0;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.spec-art .pasta-art {
+  width: 28mm;
+  height: 12.5mm;
+}
+.spec-art figcaption {
+  margin-top: 0.4mm;
+  font-style: italic;
+  font-size: 7.4pt;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.spec-meta {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 0.7fr 0.8fr 0.8fr;
+  margin-top: 2.8mm;
+  border-top: var(--hair) solid var(--rule);
+}
+.spec-meta-sub {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 0;
+  border-top: var(--hair) solid var(--rule-2);
+  border-bottom: var(--hair) solid var(--rule);
+}
+.mc {
+  padding: 1.2mm 2.4mm 1.2mm 0;
+  min-width: 0;
+}
+.mc + .mc {
+  padding-left: 2.4mm;
+  border-left: var(--hair) solid var(--rule-2);
+}
+.mc dt {
+  font-size: 6.4pt;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+.mc dd {
+  font-size: 8.8pt;
+  line-height: 1.38;
+}
+
+.spec-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.3fr);
+  column-gap: 8mm;
+  margin-top: 3.4mm;
+}
+.spec-h {
+  font-size: 6.4pt;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  font-weight: 500;
+  margin-bottom: 1.2mm;
+}
+.spec-ing ul {
+  list-style: none;
+  padding: 0;
+  border-top: var(--hair) solid var(--rule-2);
+}
+.spec-ing li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  padding: 0.55mm 0;
+  border-bottom: var(--hair) solid var(--rule-2);
+  font-size: 8.6pt;
+  line-height: 1.32;
+}
+.ing-q {
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.ing-pasta .ing-i,
+.ing-pasta .ing-q {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 9.6pt;
+  color: var(--ink-2);
+}
+
+.spec-tl .axis > li {
+  --pad-top: 0.6mm;
+  --first-line: calc(var(--pad-top) + 0.5lh);
+  display: grid;
+  grid-template-columns: 4.3em 1fr;
+  column-gap: 1.6mm;
+  padding-left: 4.4mm;
+  padding-bottom: 0.6mm;
+  font-size: 8.7pt;
+  line-height: 1.35;
+}
+.tl-t {
+  color: var(--ink-2);
+  font-size: 8.2pt;
+}
+.spec-tl li.is-prep .tl-t,
+.spec-tl li.is-after .tl-t {
+  color: var(--ink-3);
+}
+.spec-tl li.is-drop .tl-do {
+  font-style: italic;
+  color: var(--ink-2);
+}
+.spec-tl li.is-zero .tl-t,
+.spec-tl li.is-zero .tl-do {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.spec-note {
+  margin-top: 3.6mm;
+  padding-top: 2mm;
+  border-top: var(--hair) solid var(--rule);
+  font-size: 8.8pt;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.spec-note-k {
+  font-size: 6.4pt;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  margin-right: 3mm;
+}
+
+/* Small-caps style labels only in English (uppercasing would turn "100g" into "100G"). */
+html:lang(en) .mc dt,
+html:lang(en) .spec-h,
+html:lang(en) .spec-note-k {
+  text-transform: uppercase;
+}

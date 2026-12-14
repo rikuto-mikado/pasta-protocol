@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "@fontsource/eb-garamond/latin-400.css";
+@import "@fontsource/eb-garamond/latin-400-italic.css";
+@import "@fontsource/eb-garamond/latin-500.css";
+@import "@fontsource/eb-garamond/latin-500-italic.css";
+
+@theme {
+  --color-paper: #f6f4ef;
+  --color-card: #fbfaf7;
+  --color-ink: #2a2926;
+  --color-ink-2: #55524c;
+  --color-ink-3: #8a867e;
+  --color-rule: #cfcabf;
+  --color-rule-2: #e4e0d7;
+  --font-serif: "EB Garamond", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --font-mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
+}
+
+:root {
+  --paper: var(--color-paper);
+  --card: var(--color-card);
+  --ink: var(--color-ink);
+  --ink-2: var(--color-ink-2);
+  --ink-3: var(--color-ink-3);
+  --rule: var(--color-rule);
+  --rule-2: var(--color-rule-2);
+  --serif: var(--font-serif);
+  --mincho: var(--font-mincho);
+  --sans: var(--font-sans);
+}
+
+html {
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+[lang="it"] {
+  font-family: var(--serif);
+}
+
+/* 1px monochrome line art */
+.pasta-art {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pasta-art * {
+  vector-effect: non-scaling-stroke;
+}
+.pasta-art .occ {
+  fill: var(--sheet, #fff);
+}
